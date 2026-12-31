@@ -1,0 +1,32 @@
+# This site has moved to https://manoj-nitk.github.io
+# Every push publishes only the redirect/ folder, which forwards visitors there.
+# To bring the old site back, run "Deploy website to GitHub Pages" from the Actions tab.
+name: Redirect to manoj-nitk.github.io
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: redirect
+      - id: deployment
+        uses: actions/deploy-pages@v5

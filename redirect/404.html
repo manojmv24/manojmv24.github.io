@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Manoj Kumar M. V. has moved to manoj-nitk.github.io</title>
+<script>
+  // Every old address other than the home page lands here. Send it to the matching new page.
+  var pages = {
+    'publications.html': ['publication', 'publications', 'publication_types', 'conference', 'book-chapter', 'edited-book'],
+    'research.html': ['patent', 'copyright', 'projects', 'funded-projects', 'funded-research', 'consultancy', 'incubation'],
+    'experience.html': ['experience', 'awards', 'membership', 'courses'],
+    'activities.html': ['foreign-visit', 'events']
+  };
+  var section = location.pathname.split('/')[1].toLowerCase(), target = '';
+  for (var page in pages) if (pages[page].indexOf(section) > -1) target = page;
+  location.replace('https://manoj-nitk.github.io/' + target);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://manoj-nitk.github.io/"></noscript>
+</head>
+<body>
+<p>This website has moved to <a href="https://manoj-nitk.github.io/">manoj-nitk.github.io</a>.</p>
+</body>
+</html>
